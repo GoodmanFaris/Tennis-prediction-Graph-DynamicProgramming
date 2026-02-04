@@ -46,6 +46,9 @@ int main() {
     std::cout<<"igra best of 5 ili best of 3? (unesi 5 ili 3): ";
     int bestOf;
     std::cin>>bestOf;
+    std::cout<<"Servira igrac 1? (1 - da, 0 - ne): ";
+    int serviraPrvi;
+    std::cin>>serviraPrvi;
 
     std::cout<<"-------------------------------------"<<std::endl;
     
@@ -54,6 +57,7 @@ int main() {
     s.gemoviIgrac2 = gemoviIgrac2;
     s.setoviIgrac1 = setoviIgrac1;
     s.setoviIgrac2 = setoviIgrac2;
+    s.serviraIgrac1 = (serviraPrvi == 1);
     std::cout<<"Vjerovatnoca pobjede igraca 1: " << vjerovatnocaPobjedeMeca(s, bestOf, p1_base, p2_base);
 
     getch();

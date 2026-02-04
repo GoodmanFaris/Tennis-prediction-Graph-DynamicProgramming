@@ -28,7 +28,6 @@ bool jeKrajGema(const Stanje& s) {
 }
 
 bool jeDeuce(const Stanje& s) {
-
     return s.poeniIgrac1 >= 3 && s.poeniIgrac2 >= 3 && s.poeniIgrac1 == s.poeniIgrac2;
 }
 
@@ -493,6 +492,3 @@ bool ucitajPBaseH2H(
 
     return false;
 }
-
-
-
