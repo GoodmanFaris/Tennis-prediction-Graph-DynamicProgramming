@@ -4,7 +4,7 @@ INPUT_CSV = "atp_matches_2024.csv"
 OUTPUT_H2H = "h2h_2024_pbase_simple.csv"
 
 def build_h2h_service_table(df: pd.DataFrame) -> pd.DataFrame:
-    # Winner kao server
+
     w = pd.DataFrame({
         "server": df["winner_name"],
         "opponent": df["loser_name"],
@@ -12,7 +12,7 @@ def build_h2h_service_table(df: pd.DataFrame) -> pd.DataFrame:
         "won": df["w_1stWon"] + df["w_2ndWon"],
     })
 
-    # Loser kao server
+
     l = pd.DataFrame({
         "server": df["loser_name"],
         "opponent": df["winner_name"],
@@ -24,7 +24,7 @@ def build_h2h_service_table(df: pd.DataFrame) -> pd.DataFrame:
     long_df = long_df.dropna(subset=["server", "opponent", "svpt", "won"])
     long_df = long_df[long_df["svpt"] > 0]
 
-    # alfabetni par (p1, p2)
+
     long_df["p1"] = long_df["server"].where(
         long_df["server"] < long_df["opponent"],
         long_df["opponent"]
@@ -34,7 +34,7 @@ def build_h2h_service_table(df: pd.DataFrame) -> pd.DataFrame:
         long_df["server"]
     )
 
-    # agregacija po paru + serveru
+
     agg = (
         long_df
         .groupby(["p1", "p2", "server"], as_index=False)
@@ -46,7 +46,7 @@ def build_h2h_service_table(df: pd.DataFrame) -> pd.DataFrame:
 
     agg["p_base"] = agg["service_points_won"] / agg["service_points_total"]
 
-    # razdvajanje na p1 i p2 redove
+
     p1_rows = (
         agg[agg["server"] == agg["p1"]]
         .rename(columns={"p_base": "p1_base"})
@@ -59,7 +59,7 @@ def build_h2h_service_table(df: pd.DataFrame) -> pd.DataFrame:
         [["p1", "p2", "p2_base"]]
     )
 
-    # spajanje u jedan red po paru
+
     out = pd.merge(p1_rows, p2_rows, on=["p1", "p2"], how="inner")
 
     return out.sort_values(["p1", "p2"]).reset_index(drop=True)
@@ -70,7 +70,7 @@ def main():
     h2h = build_h2h_service_table(df)
     h2h.to_csv(OUTPUT_H2H, index=False)
 
-    print(f"✅ Snimljeno: {OUTPUT_H2H}")
+    print(f"Snimljeno: {OUTPUT_H2H}")
     print(h2h.head(20))
 
 
