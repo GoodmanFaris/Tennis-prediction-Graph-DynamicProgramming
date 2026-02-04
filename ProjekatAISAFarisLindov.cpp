@@ -2,7 +2,6 @@
 #include "tennis.hpp"
 #include "tennis.cpp"
 
-using namespace std;
 
 int main() {
     std::string igrac1, igrac2;
@@ -34,28 +33,28 @@ int main() {
     int gemoviIgrac1, gemoviIgrac2;
     int setoviIgrac1, setoviIgrac2;
     
-    cout<<"Trenutno stanje meca:"<<endl;
-    cout<<"Gemovi igrac 1: ";
-    cin>>gemoviIgrac1;
-    cout<<"Gemovi igrac 2: ";
-    cin>>gemoviIgrac2;
-    cout<<"Setovi igrac 1: ";
-    cin>>setoviIgrac1;
-    cout<<"Setovi igrac 2: ";
-    cin>>setoviIgrac2;
+    std::cout<<"Trenutno stanje meca:"<<std::endl;
+    std::cout<<"Gemovi igrac 1: ";
+    std::cin>>gemoviIgrac1;
+    std::cout<<"Gemovi igrac 2: ";
+    std::cin>>gemoviIgrac2;
+    std::cout<<"Setovi igrac 1: ";
+    std::cin>>setoviIgrac1;
+    std::cout<<"Setovi igrac 2: ";
+    std::cin>>setoviIgrac2;
 
-    cout<<"igra best of 5 ili best of 3? (unesi 5 ili 3): ";
+    std::cout<<"igra best of 5 ili best of 3? (unesi 5 ili 3): ";
     int bestOf;
-    cin>>bestOf;
+    std::cin>>bestOf;
 
-    cout<<"-------------------------------------"<<endl;
+    std::cout<<"-------------------------------------"<<std::endl;
     
     Stanje s;
     s.gemoviIgrac1 = gemoviIgrac1;
     s.gemoviIgrac2 = gemoviIgrac2;
     s.setoviIgrac1 = setoviIgrac1;
     s.setoviIgrac2 = setoviIgrac2;
-    cout<<"Vjerovatnoca pobjede igraca 1: " << vjerovatnocaPobjedeMeca(s, bestOf, p1_base, p2_base);
+    std::cout<<"Vjerovatnoca pobjede igraca 1: " << vjerovatnocaPobjedeMeca(s, bestOf, p1_base, p2_base);
 
     getch();
     return 0;
